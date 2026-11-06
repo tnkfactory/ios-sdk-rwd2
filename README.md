@@ -13,6 +13,10 @@
 
 ### Update Notice
 
+* v.5.991 - 2026.11.06
+  * 최소 지원 iOS 15.0 으로 변경 (Xcode 27 빌드) : 앱의 최소 지원 버전이 15.0 보다 낮으면 15.0 이상으로 올려야 함
+  * 폴더블 iPhone·가로 모드 iPhone 에서 오퍼월 추천 팝업의 닫기 버튼이 시스템 영역에 가려지던 문제 수정
+
 * v.5.99 - 2026.10.19
   * 개인정보 수집동의 '동의' 통보 추가 : TnkPrivacyAgreementListener.didPrivacyAgreementAgreed() (@objc optional, 구현은 선택. 기존 리스너는 수정 없이 빌드됨. 저장값이 해제 또는 미저장에서 동의로 바뀌는 순간 메인 스레드에서 1회 호출)
 

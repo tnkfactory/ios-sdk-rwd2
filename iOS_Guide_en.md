@@ -32,7 +32,9 @@
 
 ### 1.1 sdk download
 
-**[[iOS Reward SDK2 Download v5.99](./sdk/TnkRwdSdk2.v.5.99.zip)]**
+**[[iOS Reward SDK2 Download v5.991](./sdk/TnkRwdSdk2.v.5.991.zip)]**
+
+- Minimum iOS version: 15.0 (since 5.991; 12.0 for 5.99 and below)
 
 ### 1.2 Add SDK to Project
 
