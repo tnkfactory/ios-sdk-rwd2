@@ -381,6 +381,8 @@ TnkLayout 은 앞서 설명드린바와 같이 layout 설정을 위한 registerI
 - helpBarButtonBadgeImage: help 버튼에 badge 표시를 할 때 사용할 UIImage 를 지정합니다.
 - helpBarButtonTitle: help 버튼에 표시할 String 지정합니다. (기본값 '문의하기')
 - menuPinToVisibleBounds : 상단의 메뉴와 필터의 스크롤 고정여부를 지정합니다. .all, .menu, .filter, .none 의 값을 가질 수 있습니다. (기본값 .none) 메뉴 영역에 추천 영역(.recommend)이 포함된 기본 구성에서는 설정값과 관계없이 .none 으로 동작합니다.
+- navigationBarStyle : 오퍼월 상단 앱바(내비게이션 바)의 스타일을 지정합니다. .transparent, .opaque 의 값을 가질 수 있습니다. (기본값 .transparent) 다음 SDK 버전부터 사용할 수 있습니다. 자세한 내용은 아래 '앱바 불투명 스타일' 을 참고하세요.
+- navigationBarBackgroundColor : navigationBarStyle 이 .opaque 일 때 앱바의 배경색(UIColor?)을 지정합니다. (기본값 nil, 광고 목록 배경색과 같은 색을 사용하며 라이트/다크 모드에 맞춰 바뀝니다) 다음 SDK 버전부터 사용할 수 있습니다.
 - listViewTopMargin : 광고 목록 상단의 여백 높이를 지정합니다. (기본값 8)
 - listViewBottomMargin : 광고 목록 하단의 여백 높이를 지정합니다. (기본값 16)
 - listViewMaxWidth, listViewMinWidth : 5.97 부터 사용하지 않습니다(deprecated). 값을 지정하는 코드는 경고만 표시되고 그대로 빌드되지만 화면에는 영향이 없습니다.
@@ -390,6 +392,29 @@ TnkLayout 은 앞서 설명드린바와 같이 layout 설정을 위한 registerI
 - 광고 목록의 배경색은 TnkLayout 이 아니라 TnkStyles.shared.adListItem.listViewBackgroundColor 로 지정합니다. (기본값 TnkColor.MAIN_BACKGROUND_COLOR, 라이트 모드에서 흰색)
 - listViewTopButtonImage : 광고 목록 하단에 상단으로 스크롤시키는 버튼(TopButton)이 나타납니다. 이 버튼의 이미지를 설정합니다. nil 로 설정하면 버튼은 나타나지 않습니다.
 - listViewTopButtonSize : TopButton 의 크기(CGSize)를 지정합니다. 기본값 CGSize(width: 50, height: 50)
+
+#### 앱바 불투명 스타일
+
+iOS 26 이상에서는 시스템이 앱바와 앱바 버튼(예: '닫기')을 반투명한 리퀴드 글라스 모양으로 그립니다. 앱바를 단색의 불투명한 배경으로, 버튼을 배경 없는 글자나 이미지로 표시하고 싶다면 오퍼월을 띄우기 전에 navigationBarStyle 을 .opaque 로 지정합니다. 다음 SDK 버전부터 사용할 수 있습니다.
+
+- 앱바 배경이 단색으로 채워지고 하단 구분선(그림자)이 없어집니다.
+- iOS 26 이상에서는 앱바 버튼과, 오퍼월에서 이동하는 화면(광고 상세 등)의 뒤로가기 버튼에서 글라스 배경이 제거됩니다. 버튼의 글자·이미지는 기존과 같습니다.
+- iOS 15 ~ 25 에서도 같은 불투명 앱바로 표시됩니다.
+- 기본값(.transparent)은 기존과 동일하게 동작하며, 이 값을 바꾸지 않으면 화면이 달라지지 않습니다.
+
+```swift
+// 오퍼월을 띄우기 전에 지정합니다.
+TnkLayout.shared.navigationBarStyle = .opaque
+
+// (선택) 앱바 배경색 지정. 지정하지 않으면 광고 목록 배경색과 같은 색을 사용합니다.
+TnkLayout.shared.navigationBarBackgroundColor = UIColor.systemBackground
+```
+
+Objective-C 에서도 같은 이름으로 사용할 수 있습니다.
+
+```objc
+TnkLayout.shared.navigationBarStyle = NavigationBarStyleOpaque;
+```
 
 ### Menu 와 Filter
 
