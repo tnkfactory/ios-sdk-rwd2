@@ -401,6 +401,7 @@ iOS 26 이상에서는 시스템이 앱바와 앱바 버튼(예: '닫기')을 �
 - iOS 26 이상에서는 앱바 버튼과, 오퍼월에서 이동하는 화면(광고 상세 등)의 뒤로가기 버튼에서 글라스 배경이 제거됩니다. 버튼의 글자·이미지는 기존과 같습니다.
 - iOS 15 ~ 25 에서도 같은 불투명 앱바로 표시됩니다.
 - 기본값(.transparent)은 기존과 동일하게 동작하며, 이 값을 바꾸지 않으면 화면이 달라지지 않습니다.
+- 앱바의 제목과 버튼 글자색은 테마(라이트/다크)에 따라 정해지고, navigationBarBackgroundColor 에 맞춰 바뀌지 않습니다. 밝은 고정색을 지정하면 다크 모드에서 흰 글자가 잘 보이지 않으니, 라이트/다크에 따라 바뀌는 색을 지정하거나 밝은 색은 라이트 테마(TnkStyles.offerwallTheme = .light)에서만 사용하세요.
 
 ```swift
 // 오퍼월을 띄우기 전에 지정합니다.
@@ -408,6 +409,12 @@ TnkLayout.shared.navigationBarStyle = .opaque
 
 // (선택) 앱바 배경색 지정. 지정하지 않으면 광고 목록 배경색과 같은 색을 사용합니다.
 TnkLayout.shared.navigationBarBackgroundColor = UIColor.systemBackground
+
+// (선택) 라이트/다크에 따라 다른 색을 쓰려면 동적 색을 지정합니다.
+TnkLayout.shared.navigationBarBackgroundColor = UIColor { trait in
+    trait.userInterfaceStyle == .dark ? UIColor(red: 0.16, green: 0.12, blue: 0.08, alpha: 1)
+                                      : UIColor(red: 1.0, green: 0.95, blue: 0.88, alpha: 1)
+}
 ```
 
 Objective-C 에서도 같은 이름으로 사용할 수 있습니다.
