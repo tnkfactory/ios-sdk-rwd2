@@ -40,7 +40,7 @@
 
 ### 1.1 라이브러리 다운로드
 
-**[[iOS Reward SDK2 Download v5.991](./sdk/TnkRwdSdk2.v.5.991.zip)]**
+**[[iOS Reward SDK2 Download v5.992](./sdk/TnkRwdSdk2.v.5.992.zip)]**
 
 - 최소 지원 iOS : 15.0 (5.991 부터. 5.99 이하는 12.0)
 

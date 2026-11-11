@@ -13,6 +13,12 @@
 
 ### Update Notice
 
+* v.5.992 - 2026.11.11
+  * 가로 목록을 화면 끝까지 펼치는 옵션 추가 : TnkLayout.shared.listViewEdgeToEdge (기본값 false. 접는 iPhone·가로 iPhone 에서 App Store 처럼 표시, [UI 커스터마이징 가이드](./UI_Customizing.md) 참고)
+  * 앱바 불투명 스타일 옵션 추가 : TnkLayout.shared.navigationBarStyle (iOS 26 이상 리퀴드 글라스 앱바·버튼을 단색으로 표시, [UI 커스터마이징 가이드](./UI_Customizing.md) 참고)
+  * 폴더블 iPhone 에서 이벤트 웹뷰 등 일부 화면의 닫기 버튼이 시스템 영역에 가려지던 문제 수정
+  * 포인트 스토어 목록이 상단 내비게이션 바 뒤에서 시작하던 문제 수정
+
 * v.5.991 - 2026.11.06
   * 최소 지원 iOS 15.0 으로 변경 (Xcode 27 빌드) : 앱의 최소 지원 버전이 15.0 보다 낮으면 15.0 이상으로 올려야 함
   * 폴더블 iPhone·가로 모드 iPhone 에서 오퍼월 추천 팝업의 닫기 버튼이 시스템 영역에 가려지던 문제 수정
