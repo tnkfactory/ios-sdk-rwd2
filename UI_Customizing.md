@@ -273,6 +273,8 @@ TnkLayout.shared.registerItemViewLayout(type: .normal, viewClass: FeedAdListItem
 
 ![offerall_ui_test2](./img/offerwall_ui_test2.jpg)
 
+접는 iPhone 이나 가로 iPhone 에서 가로 목록을 화면 끝까지 펼치려면 아래 [TnkLayout](#TnkLayout) 의 '목록을 화면 끝까지 표시하기' 를 참고하세요.
+
 ### 큐레이션 Layout 설정
 
 큐레이션의 Layout 설정은 기본 광고 목록의 Layout 설정과 동일합니다. TnkLayout 의 registerItemViewLayout 의 첫번째 파라메터(type)로 설정하고 싶은 큐레이션의 LayoutType 을 지정하면 됩니다. [LayoutType 보기](./Layout_Type.md)
@@ -381,8 +383,9 @@ TnkLayout 은 앞서 설명드린바와 같이 layout 설정을 위한 registerI
 - helpBarButtonBadgeImage: help 버튼에 badge 표시를 할 때 사용할 UIImage 를 지정합니다.
 - helpBarButtonTitle: help 버튼에 표시할 String 지정합니다. (기본값 '문의하기')
 - menuPinToVisibleBounds : 상단의 메뉴와 필터의 스크롤 고정여부를 지정합니다. .all, .menu, .filter, .none 의 값을 가질 수 있습니다. (기본값 .none) 메뉴 영역에 추천 영역(.recommend)이 포함된 기본 구성에서는 설정값과 관계없이 .none 으로 동작합니다.
-- navigationBarStyle : 오퍼월 상단 앱바(내비게이션 바)의 스타일을 지정합니다. .transparent, .opaque 의 값을 가질 수 있습니다. (기본값 .transparent) 다음 SDK 버전부터 사용할 수 있습니다. 자세한 내용은 아래 '앱바 불투명 스타일' 을 참고하세요.
-- navigationBarBackgroundColor : navigationBarStyle 이 .opaque 일 때 앱바의 배경색(UIColor?)을 지정합니다. (기본값 nil, 광고 목록 배경색과 같은 색을 사용하며 라이트/다크 모드에 맞춰 바뀝니다) 다음 SDK 버전부터 사용할 수 있습니다.
+- navigationBarStyle : 오퍼월 상단 앱바(내비게이션 바)의 스타일을 지정합니다. .transparent, .opaque 의 값을 가질 수 있습니다. (기본값 .transparent) 5.992 부터 사용할 수 있습니다. 자세한 내용은 아래 '앱바 불투명 스타일' 을 참고하세요.
+- navigationBarBackgroundColor : navigationBarStyle 이 .opaque 일 때 앱바의 배경색(UIColor?)을 지정합니다. (기본값 nil, 광고 목록 배경색과 같은 색을 사용하며 라이트/다크 모드에 맞춰 바뀝니다) 5.992 부터 사용할 수 있습니다.
+- listViewEdgeToEdge : 오퍼월 목록을 화면 좌우 끝까지 깔지 지정합니다. (기본값 false) 5.992 부터 사용할 수 있습니다. 자세한 내용은 아래 '목록을 화면 끝까지 표시하기' 를 참고하세요.
 - listViewTopMargin : 광고 목록 상단의 여백 높이를 지정합니다. (기본값 8)
 - listViewBottomMargin : 광고 목록 하단의 여백 높이를 지정합니다. (기본값 16)
 - listViewMaxWidth, listViewMinWidth : 5.97 부터 사용하지 않습니다(deprecated). 값을 지정하는 코드는 경고만 표시되고 그대로 빌드되지만 화면에는 영향이 없습니다.
@@ -395,7 +398,7 @@ TnkLayout 은 앞서 설명드린바와 같이 layout 설정을 위한 registerI
 
 #### 앱바 불투명 스타일
 
-iOS 26 이상에서는 시스템이 앱바와 앱바 버튼(예: '닫기')을 반투명한 리퀴드 글라스 모양으로 그립니다. 앱바를 단색의 불투명한 배경으로, 버튼을 배경 없는 글자나 이미지로 표시하고 싶다면 오퍼월을 띄우기 전에 navigationBarStyle 을 .opaque 로 지정합니다. 다음 SDK 버전부터 사용할 수 있습니다.
+iOS 26 이상에서는 시스템이 앱바와 앱바 버튼(예: '닫기')을 반투명한 리퀴드 글라스 모양으로 그립니다. 앱바를 단색의 불투명한 배경으로, 버튼을 배경 없는 글자나 이미지로 표시하고 싶다면 오퍼월을 띄우기 전에 navigationBarStyle 을 .opaque 로 지정합니다. 5.992 부터 사용할 수 있습니다.
 
 - 앱바 배경이 단색으로 채워지고 하단 구분선(그림자)이 없어집니다.
 - iOS 26 이상에서는 앱바 버튼과, 오퍼월에서 이동하는 화면(광고 상세 등)의 뒤로가기 버튼에서 글라스 배경이 제거됩니다. 버튼의 글자·이미지는 기존과 같습니다.
@@ -421,6 +424,32 @@ Objective-C 에서도 같은 이름으로 사용할 수 있습니다.
 
 ```objc
 TnkLayout.shared.navigationBarStyle = NavigationBarStyleOpaque;
+```
+
+#### 목록을 화면 끝까지 표시하기
+
+접는 iPhone 이나 가로로 돌린 iPhone 처럼 화면 좌우에 safe area 가 있는 경우, 기본 설정에서는 오퍼월 목록 전체가 safe area 안에 표시되어 가로로 넘기는 목록도 safe area 경계에서 잘립니다. App Store 처럼 가로 목록을 화면 끝까지 펼치려면 오퍼월을 만들기 전에 listViewEdgeToEdge 를 true 로 지정합니다. 5.992 부터 사용할 수 있습니다.
+
+- 가로로 넘기는 목록과 상단 '오늘의 추천' 목록이 화면 끝까지 표시됩니다. 첫 카드는 safe area 안쪽에서 시작하고, 끝까지 넘기면 마지막 카드 뒤에 safe area 만큼 여백이 남습니다.
+- 섹션 배경과 메뉴 영역의 배경도 화면 끝까지 표시됩니다.
+- 세로 목록, 섹션 제목, 메뉴와 필터 버튼, 맨 위로 버튼 등 누르거나 읽는 내용은 safe area 안에 표시됩니다.
+- 좌우 safe area 가 없는 화면(세로 iPhone, iPad)에서는 지정하지 않았을 때와 같습니다.
+- AdOfferwallView 를 직접 화면에 추가하는 경우, AdOfferwallView 의 좌우를 safe area 가 아니라 화면 좌우 끝(view.leadingAnchor, view.trailingAnchor)에 맞춰야 효과가 있습니다. AdOfferwallViewController 를 사용하는 경우에는 이미 화면 끝에 맞춰져 있어 listViewEdgeToEdge 만 지정하면 됩니다.
+
+```swift
+// 오퍼월을 만들기 전에 지정합니다.
+TnkLayout.shared.listViewEdgeToEdge = true
+
+let offerwallView = AdOfferwallView(frame: view.frame, viewController: self)
+view.addSubview(offerwallView)
+offerwallView.translatesAutoresizingMaskIntoConstraints = false
+NSLayoutConstraint.activate([
+    offerwallView.leadingAnchor.constraint(equalTo: view.leadingAnchor),     // safe area 가 아니라 화면 끝
+    offerwallView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+    offerwallView.topAnchor.constraint(equalTo: view.topAnchor),
+    offerwallView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+])
+offerwallView.loadData()
 ```
 
 ### Menu 와 Filter
