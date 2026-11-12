@@ -383,8 +383,7 @@ TnkLayout 은 앞서 설명드린바와 같이 layout 설정을 위한 registerI
 - helpBarButtonBadgeImage: help 버튼에 badge 표시를 할 때 사용할 UIImage 를 지정합니다.
 - helpBarButtonTitle: help 버튼에 표시할 String 지정합니다. (기본값 '문의하기')
 - menuPinToVisibleBounds : 상단의 메뉴와 필터의 스크롤 고정여부를 지정합니다. .all, .menu, .filter, .none 의 값을 가질 수 있습니다. (기본값 .none) 메뉴 영역에 추천 영역(.recommend)이 포함된 기본 구성에서는 설정값과 관계없이 .none 으로 동작합니다.
-- navigationBarStyle : 오퍼월 상단 앱바(내비게이션 바)의 스타일을 지정합니다. .transparent, .opaque 의 값을 가질 수 있습니다. (기본값 .transparent) 5.992 부터 사용할 수 있습니다. 자세한 내용은 아래 '앱바 불투명 스타일' 을 참고하세요.
-- navigationBarBackgroundColor : navigationBarStyle 이 .opaque 일 때 앱바의 배경색(UIColor?)을 지정합니다. (기본값 nil, 광고 목록 배경색과 같은 색을 사용하며 라이트/다크 모드에 맞춰 바뀝니다) 5.992 부터 사용할 수 있습니다.
+- 앱바 불투명 스타일(navigationBarStyle, navigationBarBackgroundColor)은 TnkLayout 이 아니라 TnkStyles 로 지정합니다. 아래 '앱바 불투명 스타일' 을 참고하세요.
 - listViewEdgeToEdge : 오퍼월 목록을 화면 좌우 끝까지 깔지 지정합니다. (기본값 false) 5.992 부터 사용할 수 있습니다. 자세한 내용은 아래 '목록을 화면 끝까지 표시하기' 를 참고하세요.
 - listViewTopMargin : 광고 목록 상단의 여백 높이를 지정합니다. (기본값 8)
 - listViewBottomMargin : 광고 목록 하단의 여백 높이를 지정합니다. (기본값 16)
@@ -398,7 +397,11 @@ TnkLayout 은 앞서 설명드린바와 같이 layout 설정을 위한 registerI
 
 #### 앱바 불투명 스타일
 
-iOS 26 이상에서는 시스템이 앱바와 앱바 버튼(예: '닫기')을 반투명한 리퀴드 글라스 모양으로 그립니다. 앱바를 단색의 불투명한 배경으로, 버튼을 배경 없는 글자나 이미지로 표시하고 싶다면 오퍼월을 띄우기 전에 navigationBarStyle 을 .opaque 로 지정합니다. 5.992 부터 사용할 수 있습니다.
+iOS 26 이상에서는 시스템이 앱바와 앱바 버튼(예: '닫기')을 반투명한 리퀴드 글라스 모양으로 그립니다. 앱바를 단색의 불투명한 배경으로, 버튼을 배경 없는 글자나 이미지로 표시하고 싶다면 오퍼월을 띄우기 전에 TnkStyles.navigationBarStyle 을 .opaque 로 지정합니다. 5.992 부터 사용할 수 있습니다.
+
+- navigationBarStyle : 앱바의 스타일을 지정합니다. .transparent, .opaque 의 값을 가질 수 있습니다. (기본값 .transparent)
+- navigationBarBackgroundColor : navigationBarStyle 이 .opaque 일 때 앱바의 배경색(UIColor?)을 지정합니다. (기본값 nil, 광고 목록 배경색과 같은 색을 사용하며 라이트/다크 모드에 맞춰 바뀝니다)
+- TnkStyles 의 다른 값(광고 목록 배경색 등)보다 먼저 지정해도 됩니다.
 
 - 앱바 배경이 단색으로 채워지고 하단 구분선(그림자)이 없어집니다.
 - iOS 26 이상에서는 앱바 버튼과, 오퍼월에서 이동하는 화면(광고 상세 등)의 뒤로가기 버튼에서 글라스 배경이 제거됩니다. 버튼의 글자·이미지는 기존과 같습니다.
@@ -408,13 +411,13 @@ iOS 26 이상에서는 시스템이 앱바와 앱바 버튼(예: '닫기')을 �
 
 ```swift
 // 오퍼월을 띄우기 전에 지정합니다.
-TnkLayout.shared.navigationBarStyle = .opaque
+TnkStyles.navigationBarStyle = .opaque
 
 // (선택) 앱바 배경색 지정. 지정하지 않으면 광고 목록 배경색과 같은 색을 사용합니다.
-TnkLayout.shared.navigationBarBackgroundColor = UIColor.systemBackground
+TnkStyles.navigationBarBackgroundColor = UIColor.systemBackground
 
 // (선택) 라이트/다크에 따라 다른 색을 쓰려면 동적 색을 지정합니다.
-TnkLayout.shared.navigationBarBackgroundColor = UIColor { trait in
+TnkStyles.navigationBarBackgroundColor = UIColor { trait in
     trait.userInterfaceStyle == .dark ? UIColor(red: 0.16, green: 0.12, blue: 0.08, alpha: 1)
                                       : UIColor(red: 1.0, green: 0.95, blue: 0.88, alpha: 1)
 }
@@ -423,8 +426,10 @@ TnkLayout.shared.navigationBarBackgroundColor = UIColor { trait in
 Objective-C 에서도 같은 이름으로 사용할 수 있습니다.
 
 ```objc
-TnkLayout.shared.navigationBarStyle = NavigationBarStyleOpaque;
+TnkStyles.navigationBarStyle = NavigationBarStyleOpaque;
 ```
+
+TnkLayout.shared.navigationBarStyle, TnkLayout.shared.navigationBarBackgroundColor 로 지정해도 같은 값이 적용됩니다. 다만 TnkLayout 은 처음 사용하는 시점의 TnkStyles 값으로 화면 구성을 만들기 때문에, TnkStyles 로 광고 목록 배경색 등을 바꾸기 전에 TnkLayout 을 사용하면 바꾼 색이 일부 영역(메뉴·필터 영역 등)에 적용되지 않습니다. TnkStyles 로 지정하는 것을 권장합니다.
 
 #### 목록을 화면 끝까지 표시하기
 
