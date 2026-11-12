@@ -397,21 +397,22 @@ TnkLayout 은 앞서 설명드린바와 같이 layout 설정을 위한 registerI
 
 #### 앱바 불투명 스타일
 
-iOS 26 이상에서는 시스템이 앱바와 앱바 버튼(예: '닫기')을 반투명한 리퀴드 글라스 모양으로 그립니다. 앱바를 단색의 불투명한 배경으로, 버튼을 배경 없는 글자나 이미지로 표시하고 싶다면 오퍼월을 띄우기 전에 TnkStyles.navigationBarStyle 을 .opaque 로 지정합니다. 5.992 부터 사용할 수 있습니다.
+iOS 26 이상에서는 시스템이 앱바와 앱바 버튼(예: '닫기')을 반투명한 리퀴드 글라스 모양으로 그립니다. 5.992 부터 SDK 는 기본으로 앱바를 단색의 불투명한 배경으로, 버튼을 배경 없는 글자나 이미지로 표시합니다. 5.991 까지처럼 투명한 앱바를 쓰려면 오퍼월을 띄우기 전에 TnkStyles.navigationBarStyle 을 .transparent 로 지정합니다.
 
-- navigationBarStyle : 앱바의 스타일을 지정합니다. .transparent, .opaque 의 값을 가질 수 있습니다. (기본값 .transparent)
+- navigationBarStyle : 앱바의 스타일을 지정합니다. .transparent, .opaque 의 값을 가질 수 있습니다. (기본값 .opaque)
 - navigationBarBackgroundColor : navigationBarStyle 이 .opaque 일 때 앱바의 배경색(UIColor?)을 지정합니다. (기본값 nil, 광고 목록 배경색과 같은 색을 사용하며 라이트/다크 모드에 맞춰 바뀝니다)
 - TnkStyles 의 다른 값(광고 목록 배경색 등)보다 먼저 지정해도 됩니다.
 
 - 앱바 배경이 단색으로 채워지고 하단 구분선(그림자)이 없어집니다.
 - iOS 26 이상에서는 앱바 버튼과, 오퍼월에서 이동하는 화면(광고 상세 등)의 뒤로가기 버튼에서 글라스 배경이 제거됩니다. 버튼의 글자·이미지는 기존과 같습니다.
 - iOS 15 ~ 25 에서도 같은 불투명 앱바로 표시됩니다.
-- 기본값(.transparent)은 기존과 동일하게 동작하며, 이 값을 바꾸지 않으면 화면이 달라지지 않습니다.
+- 상세 화면 등의 뒤로가기 버튼을 글라스 없는 버튼으로 바꾸기 때문에, 화면 왼쪽 끝에서 밀어 돌아갈 때 화면이 손가락을 따라오지 않습니다(돌아가기 동작은 같습니다).
+- .transparent 로 지정하면 5.991 까지와 같은 투명 앱바로 표시됩니다. iOS 26 이상에서는 앱바 버튼이 리퀴드 글라스로 그려집니다.
 - 앱바의 제목과 버튼 글자색은 테마(라이트/다크)에 따라 정해지고, navigationBarBackgroundColor 에 맞춰 바뀌지 않습니다. 밝은 고정색을 지정하면 다크 모드에서 흰 글자가 잘 보이지 않으니, 라이트/다크에 따라 바뀌는 색을 지정하거나 밝은 색은 라이트 테마(TnkStyles.offerwallTheme = .light)에서만 사용하세요.
 
 ```swift
-// 오퍼월을 띄우기 전에 지정합니다.
-TnkStyles.navigationBarStyle = .opaque
+// 기본값은 .opaque 입니다. 5.991 까지의 투명 앱바를 쓰려면 오퍼월을 띄우기 전에 지정합니다.
+TnkStyles.navigationBarStyle = .transparent
 
 // (선택) 앱바 배경색 지정. 지정하지 않으면 광고 목록 배경색과 같은 색을 사용합니다.
 TnkStyles.navigationBarBackgroundColor = UIColor.systemBackground
@@ -426,7 +427,7 @@ TnkStyles.navigationBarBackgroundColor = UIColor { trait in
 Objective-C 에서도 같은 이름으로 사용할 수 있습니다.
 
 ```objc
-TnkStyles.navigationBarStyle = NavigationBarStyleOpaque;
+TnkStyles.navigationBarStyle = NavigationBarStyleTransparent;
 ```
 
 TnkLayout.shared.navigationBarStyle, TnkLayout.shared.navigationBarBackgroundColor 로 지정해도 같은 값이 적용됩니다. 다만 TnkLayout 은 처음 사용하는 시점의 TnkStyles 값으로 화면 구성을 만들기 때문에, TnkStyles 로 광고 목록 배경색 등을 바꾸기 전에 TnkLayout 을 사용하면 바꾼 색이 일부 영역(메뉴·필터 영역 등)에 적용되지 않습니다. TnkStyles 로 지정하는 것을 권장합니다.
