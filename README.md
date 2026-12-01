@@ -1,5 +1,17 @@
-# TnkFactory iOS Reward SDK2
-새롭게 출시된 보상형 SDK 입니다.
+# Tnkfactory SDK Rwd
+
+---
+
+## 신규 보상형 SDK 출시 안내 (2026.12.01)
+
+새로운 보상형 SDK 가 출시되었습니다. 여기에서 새로운 SDK 를 확인해주세요. → [새로운 보상형 SDK](https://tnkfactory.gitbook.io/sdk-docs/ios/ios)
+
+**27년부터는 신규 sdk만 업데이트가 진행됩니다.**
+
+--- 
+## Contact US
+궁금한 사항은 [platform@tnkfactory.com](mailto:platform@tnkfactory.com) 문의 주시기 바랍니다.
+
 
 ## iOS Guide
 
